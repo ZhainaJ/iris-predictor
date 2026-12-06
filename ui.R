@@ -25,9 +25,11 @@ shinyUI(fluidPage(
         tabPanel("Prediction",
           br(),
           h3(textOutput("prediction")),
+          tags$p(style = "color:#b45309;", textOutput("rangeWarning", inline = TRUE)),
           p("Probability of each species, from a Linear Discriminant Analysis model fitted to the iris data:"),
           tableOutput("probTable"),
-          plotOutput("probPlot", height = "250px")
+          plotOutput("probPlot", height = "250px"),
+          tags$p(style = "color:#666;", textOutput("modelInfo", inline = TRUE))
         ),
         tabPanel("Explore",
           br(),
@@ -54,7 +56,8 @@ shinyUI(fluidPage(
           p("The server fits a Linear Discriminant Analysis model (", code("MASS::lda"),
             ") on all four measurements once when the app starts. Each time you move a",
             "slider, it calls ", code("predict()"), " on your values and returns the",
-            "posterior probability of each species."),
+            "posterior probability of each species. Its accuracy is estimated with leave-one-out",
+            "cross-validation: each flower is classified by a model fitted without it."),
           h3("Tips"),
           tags$ul(
             tags$li("Petal measurements matter most: small petals (under 2 cm long) are almost always setosa."),
